@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>点击接财运</title>
+</head>
+<style>
+    h1 {
+        text-align: center;
+        color: #FFFF00;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        margin-top: 20px;
+    }
+    body {
+       background: linear-gradient(135deg, #A50000 0%,#8B0000 50%,#5D0000 100%);
+       font-family: Arial, sans-serif;
+       min-height: 100vh;
+       margin:0;
+       position: relative;
+    }
+     #money, #mone {
+        color: #FFD700;
+        font-size: 60px;
+        font-weight: bold;
+        text-align: center;
+        padding-top: 40px;
+        margin: 0;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+    #click {
+        font-size: 100px;
+        text-align: center;
+        margin-top: 80px;
+        cursor: pointer;
+        transition: transform 0.2s;
+        user-select: none;
+    }
+    #click:hover {
+        transform: scale(1.05);
+    }
+    .float {
+        position: absolute;
+        color: #FFD700;
+        font-size: 24px;
+        font-weight: bold;
+        pointer-events: none;
+        z-index: 100;
+        animation: floatUp 1.5s ease-out forwards;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    }
+    .boom {
+        color: #FFFF00; 
+        font-size: 36px; 
+        font-weight: 900;
+        text-shadow: 0 0 10px rgba(255, 255, 0, 0.8), 2px 2px 4px rgba(0, 0, 0, 0.7); 
+    }
+        
+    @keyframes floatUp {
+        0% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        50% {
+            opacity: 0.9;
+            transform: translateY(-40px) scale(1.1);
+        }
+        100% {
+            opacity: 0;
+            transform: translateY(-80px) scale(1.2);
+        }
+    }
+</style>
+<body>
+    <h1>点击接财运</h1> 
+    <div style="text-align: center;color: white;font-size: larger;">🪙当前累计财运🪙</div>   
+    <div id="money">0</div><div style="text-align: center;color: white;">元</div>
+    <div id="click" >💰</div>
+</body>
+<script>
+    let money = 0;
+    const moneyElement = document.getElementById('money');
+    const click = document.getElementById('click');
+    const blessings = [
+        '恭喜发财', '暴富', '好运+1', '年终奖翻倍'
+    ];
+    function formatNumber(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); 
+    }
+    function handleClick(event) {
+        const boom = Math.random() < 0.1;
+        if (boom) {
+            money += 888;
+        } else {
+            money += 100;
+        }
+        moneyElement.innerText = formatNumber(money);
+        const Blessing = blessings[Math.floor(Math.random() * blessings.length)];
+        const text = document.createElement('span');
+        text.className = 'float';
+        text.innerText = Blessing;
+        if (boom) {
+            text.classList.add('boom');
+            text.innerText = Blessing + '+888！';
+        }
+        let clickX, clickY;
+        if (event && event.clientX && event.clientY) {
+            clickX = event.clientX;
+            clickY = event.clientY;
+        } else {
+            const rect = click.getBoundingClientRect();
+            clickX = rect.left + rect.width / 2;
+            clickY = rect.top + rect.height / 2;
+        }
+        const offsetX = (Math.random() - 0.5) * 60;
+        const offsetY = (Math.random() - 0.5) * 40;
+        text.style.left = (clickX + offsetX) + 'px';
+        text.style.top = (clickY + offsetY) + 'px';
+        document.body.appendChild(text);
+        click.style.transform = 'scale(0.85)';
+        setTimeout(() => {
+            click.style.transform = 'scale(1)';
+        }, 150);
+        setTimeout(() => {
+            if (text.parentNode) {
+                text.parentNode.removeChild(text);
+            }
+        }, 1500);
+    }
+    click.addEventListener('click', handleClick);
+    document.addEventListener('keydown', function(event) {
+        if (event.code === 'Space' || event.code === 'Enter') { 
+            event.preventDefault(); 
+            handleClick(null); 
+        }
+    });
+</script>
+</html>
